@@ -39,6 +39,8 @@ export async function createArticle(data: CreateArticleInput) {
     slug: `${Date.now()}`, // could fix later as "homework"
     published: true,
     authorId: user.id,
+    // add to createArticle and updateArticle
+imageUrl: data.imageUrl ?? undefined,
   });
 
   return { success: true, message: "Article create logged" };
@@ -59,6 +61,8 @@ export async function updateArticle(id: string, data: UpdateArticleInput) {
     .set({
       title: data.title,
       content: data.content,
+      // add to createArticle and updateArticle
+      imageUrl: data.imageUrl ?? undefined,
     })
     .where(eq(articles.id, +id));
 

@@ -1,5 +1,6 @@
 "use server";
 
+import { put } from "@vercel/blob";
 import { stackServerApp } from "@/stack/server";
 
 // Server action to handle uploads (stub)
@@ -45,11 +46,21 @@ export async function uploadFile(formData: FormData): Promise<UploadedFile> {
   // TODO: Insert Cloudinary upload code here.
   // Example: upload using Cloudinary SDK on the server and return secure_url
 
-  // Return mock file info for now
+// replace mock code
+try {
+  const blob = await put(file.name, file, {
+    access: "public",
+    addRandomSuffix: true,
+  });
+
   return {
-    url: "/uploads/mock-image.jpg",
+    url: (blob as any).url ?? "",
     size: file.size,
     type: file.type,
-    filename: file.name,
+    filename: blob.pathname ?? file.name,
   };
+} catch (err) {
+  console.error("❌ Vercel Blob upload error:", err);
+  throw new Error("Upload failed");
+}
 }

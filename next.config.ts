@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [
+      ...(process.env.BLOB_BASE_URL
+        ? [
+            {
+              protocol: new URL(process.env.BLOB_BASE_URL).protocol.replace(':', '') as 'http' | 'https',
+              hostname: new URL(process.env.BLOB_BASE_URL).hostname,
+            },
+          ]
+        : []),
       {
         protocol: 'https',
         hostname: 'picsum.photos',
