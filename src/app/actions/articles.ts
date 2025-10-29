@@ -28,9 +28,6 @@ export async function createArticle(data: CreateArticleInput) {
     throw new Error("❌ Unauthorized");
   }
 
-  if (!(await authorizeUserToEditArticle(user.id, +id))) {
-    throw new Error("❌ Forbidden");
-  }
   console.log("✨ createArticle called:", data);
 
   const response = await db.insert(articles).values({
@@ -40,7 +37,7 @@ export async function createArticle(data: CreateArticleInput) {
     published: true,
     authorId: user.id,
     // add to createArticle and updateArticle
-imageUrl: data.imageUrl ?? undefined,
+    imageUrl: data.imageUrl ?? undefined,
   });
 
   return { success: true, message: "Article create logged" };
@@ -70,7 +67,7 @@ export async function updateArticle(id: string, data: UpdateArticleInput) {
 }
 
 export async function deleteArticle(id: string) {
-  const user = stackServerApp.getUser();
+  const user = await stackServerApp.getUser();
   if (!user) {
     throw new Error("❌ Unauthorized");
   }
