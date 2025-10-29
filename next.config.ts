@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [
+      // new URL(process.env.BLOB_BASE_URL as string),
       ...(process.env.BLOB_BASE_URL
         ? [
             {

@@ -6,6 +6,7 @@ import { eq } from "drizzle-orm";
 import db from "@/db/index";
 import { articles } from "@/db/schema";
 import { authorizeUserToEditArticle } from "@/db/authz";
+import redis from "@/cache";
 // Server actions for articles (stubs)
 // TODO: Replace with real database operations when ready
 
@@ -40,6 +41,7 @@ export async function createArticle(data: CreateArticleInput) {
     imageUrl: data.imageUrl ?? undefined,
   });
 
+  redis.del("articles:all");
   return { success: true, message: "Article create logged" };
 }
 
